@@ -1,1 +1,1 @@
-# AMEN-CLINIC.COM
+# nega.COM
