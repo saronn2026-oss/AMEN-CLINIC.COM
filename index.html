@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareAtHome | Home-Centered Medical Clinic</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8fafc;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navigation Bar */
+    header {
+      background-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #0d9488; /* Calming Medical Teal */
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a:hover {
+      color: #0d9488;
+    }
+
+    .btn-primary {
+      background-color: #0d9488;
+      color: #ffffff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: #0f766e;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #e6fffa 0%, #ccfbf1 100%);
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      color: #134e4a;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #374151;
+      margin-bottom: 2rem;
+    }
+
+    /* Sections General */
+    section {
+      padding: 4rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      color: #134e4a;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 3rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+      border-top: 4px solid #0d9488;
+    }
+
+    .service-card h3 {
+      color: #115e59;
+      margin-bottom: 0.75rem;
+    }
+
+    /* How It Works */
+    .steps-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+
+    .step {
+      flex: 1;
+      min-width: 250px;
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    }
+
+    .step-number {
+      background-color: #0d9488;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-weight: bold;
+    }
+
+    /* Appointment Form */
+    .booking-section {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      max-width: 700px;
+      margin: 2rem auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #0d9488;
+    }
+
+    #confirmation-msg {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background-color: #d1fae5;
+      color: #065f46;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #134e4a;
+      color: #ffffff;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      margin-top: 4rem;
+    }
+
+    footer p {
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">CareAtHome Clinic</div>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#book" class="btn-primary">Request a Visit</a>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Quality Medical Care in the Comfort of Your Home</h1>
+      <p>Unable to travel to a hospital or clinic? Our licensed doctors, nurses, and specialists bring personalized healthcare directly to your doorstep.</p>
+      <a href="#book" class="btn-primary">Schedule a Home Visit</a>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2 class="section-title">Our Home Care Services</h2>
+    <p class="section-subtitle">Comprehensive medical attention tailored for homebound, elderly, and recovering patients.</p>
+    
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Doctor House Calls</h3>
+        <p>General medical checkups, diagnosis, and prescription management performed by experienced physicians in your living room.</p>
+      </div>
+      <div class="service-card">
+        <h3>Skilled Nursing Care</h3>
+        <p>Wound dressing, IV therapy, vital signs monitoring, injections, and post-surgical care provided by certified nurses.</p>
+      </div>
+      <div class="service-card">
+        <h3>Home Lab & Diagnostics</h3>
+        <p>Convenient at-home blood sample collection, ECGs, and portable diagnostic tests with fast digital results.</p>
+      </div>
+      <div class="service-card">
+        <h3>Physiotherapy & Rehab</h3>
+        <p>Personalized mobility exercises and physical therapy sessions to help patients recover strength safely at home.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">Getting medical care at home takes just three simple steps.</p>
+    
+    <div class="steps-container">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Book Online or Call</h3>
+        <p>Fill out the appointment request form below with your symptoms, address, and preferred visit time.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Care Team Dispatch</h3>
+        <p>Our medical coordinator confirms your appointment and assigns the right specialist for your needs.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Receive Care at Home</h3>
+        <p>Our medical professional arrives on time with all necessary portable equipment to treat you safely.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appointment Booking Form -->
+  <section id="book">
+    <div class="booking-section">
+      <h2 class="section-title">Request a Home Visit</h2>
+      <p class="section-subtitle">Complete the form below and our medical coordinator will contact you shortly.</p>
+
+      <form id="visitForm">
+        <div class="form-group">
+          <label for="patientName">Patient Full Name *</label>
+          <input type="text" id="patientName" required placeholder="Enter patient's full name">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" required placeholder="e.g., +251 911 000 000">
+        </div>
+
+        <div class="form-group">
+          <label for="address">Home Address / Neighborhood *</label>
+          <input type="text" id="address" required placeholder="Sub-city, street, or nearby landmark">
+        </div>
+
+        <div class="form-group">
+          <label for="service">Type of Care Needed *</label>
+          <select id="service" required>
+            <option value="">-- Select a Service --</option>
+            <option value="doctor">General Doctor Consultation</option>
+            <option value="nursing">Skilled Nursing Care</option>
+            <option value="lab">At-Home Lab Test</option>
+            <option value="physio">Physiotherapy / Rehabilitation</option>
+            <option value="elderly">Routine Elderly Care</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Preferred Date *</label>
+          <input type="date" id="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Brief Description of Condition (Optional)</label>
+          <textarea id="notes" rows="3" placeholder="Tell us briefly about the patient's symptoms or mobility needs..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; font-size: 1.05rem;">Submit Visit Request</button>
+      </form>
+
+      <div id="confirmation-msg">
+        Thank you! Your home visit request has been received. Our care coordinator will call you shortly to confirm.
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p><strong>CareAtHome Medical Clinic</strong></p>
+    <p>24/7 Care Line: +251 911 123 456 | Email: care@careathomeclinic.com</p>
+    <p><em>Note: For life-threatening emergencies, please contact local emergency ambulance services immediately.</em></p>
+  </footer>
+
+  <!-- Simple Script for Form Feedback -->
+  <script>
+    document.getElementById('visitForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      document.getElementById('confirmation-msg').style.display = 'block';
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
